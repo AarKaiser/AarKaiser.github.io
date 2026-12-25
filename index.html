@@ -145,11 +145,11 @@ body{font-family:"MS Sans Serif",Tahoma,Arial,sans-serif;font-size:15px;color:#0
 .aar-mail-fields{padding:8px;display:grid;gap:7px;background:#d4d0c8}.aar-mail-fields[hidden],.aar-mail-tools[hidden],.aar-mail-status[hidden]{display:none}
 .aar-mail-row{display:grid;grid-template-columns:4.8rem 1fr;align-items:center;gap:5px;min-height:34px}.aar-mail-row label,.aar-mail-label2{font-weight:700}.aar-mail-row .aar-mail-to{background:#eeeeea}
 .aar-mail-to,.aar-mail-fields :is(input,textarea){min-width:0;border:2px solid;border-color:#777 #fff #fff #777;background:#fff;color:#111;padding:6px;font:16px Tahoma,Arial,sans-serif;width:100%;border-radius:0}
-.aar-mail-fields input{min-height:38px}.aar-mail-fields textarea{min-height:95px;resize:vertical;max-width:100%}.aar-mail-message{display:grid;gap:4px}
+.aar-mail-fields input{min-height:38px}.aar-mail-fields textarea{min-height:95px;resize:vertical;max-width:100%}.aar-mail-message{display:grid;gap:4px}.aar-mail-paper{display:grid;min-width:0;overflow:hidden;background:#fafafa;border:2px solid;border-color:#777 #fff #fff #777}.aar-mail-paper textarea{display:block;background:inherit;border:0;box-shadow:inset 0 -1px #c6c2b9}.aar-mail-paper textarea:focus-visible{outline-offset:-3px}
 #aar-contact :focus-visible{outline:2px dashed #000080;outline-offset:2px}.aar-mail-title #aar-contact-close:focus-visible{outline-color:#fff}
 .aar-mail-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .aar-mail-note{font-size:12px;margin:0;line-height:1.4}.aar-mail-note a{color:#000080;text-decoration:underline}
-#aar-captcha{width:100%;max-width:100%;overflow:auto;min-height:16px}.aar-mail-status{display:flex;align-items:center;gap:8px;margin:0;padding:7px 8px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:30px;font-size:13px;line-height:1.3}.aar-mail-status.good{background:#c8ffd0;color:#004619;font-weight:700}.aar-mail-status.error{background:#ffdfda;color:#690900}
+#aar-captcha{width:100%;max-width:100%;overflow:auto;min-height:16px;background:inherit}#aar-captcha iframe{display:block}.aar-mail-status{display:flex;align-items:center;gap:8px;margin:0;padding:7px 8px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:30px;font-size:13px;line-height:1.3}.aar-mail-status.good{background:#c8ffd0;color:#004619;font-weight:700}.aar-mail-status.error{background:#ffdfda;color:#690900}
 .aar-mail-spinner{width:16px;height:16px;border:2px solid #519365;border-top-color:#003d13;border-radius:50%;flex:none;animation:aar-mail-spin .65s linear infinite}.aar-mail-spinner[hidden]{display:none}
 @keyframes aar-mail-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.aar-mail-spinner{animation:none}}
 #aar-challenge{position:absolute;inset:43px 0 0;z-index:2;pointer-events:none;display:flex;align-items:safe center;justify-content:safe center}#aar-challenge iframe{flex:none}
@@ -202,8 +202,9 @@ body{font-family:"MS Sans Serif",Tahoma,Arial,sans-serif;font-size:15px;color:#0
   <div class="aar-mail-fields" id="aar-mail-fields">
    <div class="aar-mail-row"><b>To:</b><span class="aar-mail-to">AarKaiser.com</span></div>
    <div class="aar-mail-row"><label for="aar-from">Your email:</label><input type="email" id="aar-from" name="email" autocomplete="email" maxlength="254" required></div>
-   <label class="aar-mail-message aar-mail-label2" for="aar-message">Message:<textarea id="aar-message" name="message" rows="4" maxlength="3000" required></textarea></label>
-   <div id="aar-captcha"></div>
+   <div class="aar-mail-message"><label class="aar-mail-label2" for="aar-message">Message:</label>
+    <div class="aar-mail-paper"><textarea id="aar-message" name="message" rows="4" maxlength="3000" required></textarea><div id="aar-captcha"></div></div>
+   </div>
    <p class="aar-mail-note">Your email and message go through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a> so I can reply. Web3Forms keeps form submissions for up to 7 days.</p>
   </div>
  </form>
