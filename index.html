@@ -143,7 +143,7 @@ body{font-family:"MS Sans Serif",Tahoma,Arial,sans-serif;font-size:15px;color:#0
 .aar-mail-tools .btn{min-height:40px;padding:5px 9px;color:#111;font:700 13px Tahoma,Arial,sans-serif;display:inline-flex;align-items:center;gap:6px}
 .aar-mail-tools svg{width:20px;height:20px}.aar-mail-tools .btn:disabled{color:#545454;cursor:not-allowed}
 .aar-mail-fields{padding:8px;display:grid;gap:7px;background:#d4d0c8}.aar-mail-fields[hidden],.aar-mail-tools[hidden],.aar-mail-status[hidden]{display:none}
-.aar-mail-row{display:grid;grid-template-columns:4.8rem 1fr;align-items:center;gap:5px;min-height:34px}.aar-mail-row label,.aar-mail-label2{font-weight:700}.aar-mail-row .aar-mail-to{background:#eeeeea}
+.aar-mail-row{display:grid;grid-template-columns:4.8rem 1fr;align-items:center;gap:5px;min-height:34px}.aar-mail-row label,.aar-mail-label2{font-weight:700}.aar-mail-row .aar-mail-to{background:#eeeeea}.aar-mail-hint{margin:-4px 0 0 calc(4.8rem + 5px);font-size:12px;line-height:1.2;color:#333}
 .aar-mail-to,.aar-mail-fields :is(input,textarea){min-width:0;border:2px solid;border-color:#777 #fff #fff #777;background:#fff;color:#111;padding:6px;font:16px Tahoma,Arial,sans-serif;width:100%;border-radius:0}
 .aar-mail-fields input{min-height:38px}.aar-mail-fields textarea{min-height:95px;resize:vertical;max-width:100%}.aar-mail-message{display:grid;gap:4px}.aar-mail-paper{display:grid;width:min(100%,306px);min-width:0;overflow:hidden;background:#fafafa;border:2px solid;border-color:#777 #fff #fff #777}.aar-mail-paper.aar-compact{width:min(100%,162px)}.aar-mail-paper textarea{display:block;background:inherit;border:0}.aar-mail-paper textarea:focus-visible{outline-offset:-3px}
 #aar-contact :focus-visible{outline:2px dashed #000080;outline-offset:2px}.aar-mail-title #aar-contact-close:focus-visible{outline-color:#fff}
@@ -191,7 +191,7 @@ body{font-family:"MS Sans Serif",Tahoma,Arial,sans-serif;font-size:15px;color:#0
 <div id="menu"><div data-act="cmd">CMD.exe</div><div data-act="shutdown">Shut Down...</div><div data-act="bsod">Do Not Click This</div></div>
 <div class="task"><button class="btn start" id="start" data-act="start"><i class="flag"></i>Start</button><div class="tray"><svg class="msn" data-act="msn" style="cursor:pointer" tabindex="0" viewBox="0 0 24 24" width="22" height="22" aria-label="MSN Messenger" role="img"><circle cx="9" cy="6.5" r="4" fill="#e8f6ff" stroke="#6fa0c8" stroke-width="1"/><path d="M2.5 21c0-6 2.5-9 6.5-9s6.5 3 6.5 9z" fill="#dff1fb" stroke="#6fa0c8" stroke-width="1"/><path d="M3.5 21c.2-5 2-8 5.5-8" fill="none" stroke="#9fc9e4" stroke-width="1"/><rect x="12" y="11.5" width="10" height="9.5" rx="1.5" fill="#7ed02a" stroke="#2f7a0a" stroke-width="1.4"/><rect x="14" y="14.5" width="6" height="3" rx=".8" fill="#4f9b12"/></svg><div class="clock" id="clock"></div></div></div>
 
-<dialog id="aar-contact" aria-labelledby="aar-contact-title">
+<dialog id="aar-contact" aria-labelledby="aar-contact-title" aria-describedby="aar-mail-hint">
  <div class="aar-mail-title"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#s-mail"/></svg><span id="aar-contact-title">Contact - New Message</span><button class="btn" id="aar-contact-close" type="button" aria-label="Close Contact">×</button></div>
  <form id="aar-contact-form" method="post">
   <div class="aar-mail-tools" id="aar-mail-tools">
@@ -199,7 +199,8 @@ body{font-family:"MS Sans Serif",Tahoma,Arial,sans-serif;font-size:15px;color:#0
    <button class="btn" id="aar-mail-check" type="button" data-act="mailcheck">Check Mail</button>
   </div>
   <div class="aar-mail-fields" id="aar-mail-fields">
-   <div class="aar-mail-row"><b>To:</b><span class="aar-mail-to">AarKaiser.com</span></div>
+   <div class="aar-mail-row"><b>To:</b><span class="aar-mail-to">Aar Kaiser</span></div>
+   <p class="aar-mail-hint" id="aar-mail-hint">This form sends a real email.</p>
    <div class="aar-mail-row"><label for="aar-from">Your email:</label><input type="email" id="aar-from" name="email" autocomplete="email" maxlength="254" required></div>
    <div class="aar-mail-message"><label class="aar-mail-label2" for="aar-message">Message:</label>
     <div class="aar-mail-paper"><textarea id="aar-message" name="message" rows="4" maxlength="3000" required></textarea><div id="aar-captcha"></div></div>
