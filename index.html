@@ -145,16 +145,15 @@ body{font-family:"MS Sans Serif",Tahoma,Arial,sans-serif;font-size:15px;color:#0
 .aar-mail-fields{padding:8px;display:grid;gap:7px;background:#d4d0c8}.aar-mail-fields[hidden],.aar-mail-tools[hidden],.aar-mail-status[hidden]{display:none}
 .aar-mail-row{display:grid;grid-template-columns:4.8rem 1fr;align-items:center;gap:5px;min-height:34px}.aar-mail-row label,.aar-mail-label2{font-weight:700}.aar-mail-row .aar-mail-to{background:#eeeeea}
 .aar-mail-to,.aar-mail-fields :is(input,textarea){min-width:0;border:2px solid;border-color:#777 #fff #fff #777;background:#fff;color:#111;padding:6px;font:16px Tahoma,Arial,sans-serif;width:100%;border-radius:0}
-.aar-mail-fields input{min-height:38px}.aar-mail-fields textarea{min-height:95px;resize:vertical;max-width:100%}.aar-mail-message{display:grid;gap:4px}.aar-mail-paper{display:grid;min-width:0;overflow:hidden;background:#fafafa;border:2px solid;border-color:#777 #fff #fff #777}.aar-mail-paper textarea{display:block;background:inherit;border:0;box-shadow:inset 0 -1px #c6c2b9}.aar-mail-paper textarea:focus-visible{outline-offset:-3px}
+.aar-mail-fields input{min-height:38px}.aar-mail-fields textarea{min-height:95px;resize:vertical;max-width:100%}.aar-mail-message{display:grid;gap:4px}.aar-mail-paper{display:grid;width:min(100%,306px);min-width:0;overflow:hidden;background:#fafafa;border:2px solid;border-color:#777 #fff #fff #777}.aar-mail-paper.aar-compact{width:min(100%,162px)}.aar-mail-paper textarea{display:block;background:inherit;border:0}.aar-mail-paper textarea:focus-visible{outline-offset:-3px}
 #aar-contact :focus-visible{outline:2px dashed #000080;outline-offset:2px}.aar-mail-title #aar-contact-close:focus-visible{outline-color:#fff}
 .aar-mail-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.aar-mail-note{font-size:12px;margin:0;line-height:1.4}.aar-mail-note a{color:#000080;text-decoration:underline}
 #aar-captcha{width:100%;max-width:100%;overflow:auto;min-height:16px;background:inherit}#aar-captcha iframe{display:block}.aar-mail-status{display:flex;align-items:center;gap:8px;margin:0;padding:7px 8px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:30px;font-size:13px;line-height:1.3}.aar-mail-status.good{background:#c8ffd0;color:#004619;font-weight:700}.aar-mail-status.error{background:#ffdfda;color:#690900}
 .aar-mail-spinner{width:16px;height:16px;border:2px solid #519365;border-top-color:#003d13;border-radius:50%;flex:none;animation:aar-mail-spin .65s linear infinite}.aar-mail-spinner[hidden]{display:none}
 @keyframes aar-mail-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.aar-mail-spinner{animation:none}}
 #aar-challenge{position:absolute;inset:43px 0 0;z-index:2;pointer-events:none;display:flex;align-items:safe center;justify-content:safe center}#aar-challenge iframe{flex:none}
 #aar-contact.aar-challenging{height:min(620px,calc(100dvh - 16px));overflow:hidden}#aar-contact.aar-challenging #aar-challenge{pointer-events:auto;overflow:auto;overscroll-behavior:contain;background:#c0c0c0;border-top:1px solid #808080}
-@media(max-width:360px){#aar-contact{width:calc(100% - 4px);max-height:calc(100dvh - 4px)}#aar-contact.aar-challenging{width:100%;border-inline:0;padding-inline:0}.aar-mail-fields{padding:5px}.aar-mail-row{grid-template-columns:4.35rem 1fr}}
+@media(max-width:360px){#aar-contact{width:calc(100% - 2px);max-height:calc(100dvh - 4px);padding-inline:1px}#aar-contact.aar-challenging{width:100%;border-inline:0;padding-inline:0}.aar-mail-fields{padding:5px 3px}.aar-mail-row{grid-template-columns:4.35rem 1fr}}
 </style>
 </head>
 <body>
@@ -205,7 +204,6 @@ body{font-family:"MS Sans Serif",Tahoma,Arial,sans-serif;font-size:15px;color:#0
    <div class="aar-mail-message"><label class="aar-mail-label2" for="aar-message">Message:</label>
     <div class="aar-mail-paper"><textarea id="aar-message" name="message" rows="4" maxlength="3000" required></textarea><div id="aar-captcha"></div></div>
    </div>
-   <p class="aar-mail-note">Your email and message go through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a> so I can reply. Web3Forms keeps form submissions for up to 7 days.</p>
   </div>
  </form>
  <p class="aar-mail-status" id="aar-mail-status" role="status" aria-live="polite"><span class="aar-mail-spinner" id="aar-mail-spinner" aria-hidden="true" hidden></span><span id="aar-mail-state">Ready</span></p>
@@ -398,7 +396,7 @@ $("off").addEventListener("click",function(){offPend=false;ytWant=false;try{yt&&
  const closer = byId('aar-contact-close'), check = byId('aar-mail-check');
  const form = byId('aar-contact-form'), fields = byId('aar-mail-fields'), toolbar = byId('aar-mail-tools');
  const email = byId('aar-from'), message = byId('aar-message'), send = byId('aar-mail-send');
- const captcha = byId('aar-captcha'), challenge = byId('aar-challenge');
+ const captcha = byId('aar-captcha'), paper = captcha.parentElement, challenge = byId('aar-challenge');
  const announcement = byId('aar-mail-announcement');
  const status = byId('aar-mail-status'), state = byId('aar-mail-state'), spinner = byId('aar-mail-spinner');
  let widget, script, closeTimer, sending = false, sent = false;
@@ -415,9 +413,12 @@ $("off").addEventListener("click",function(){offPend=false;ytWant=false;try{yt&&
  window.initAarContactCaptcha = function(){
   if (!dialog.open || widget !== undefined) return;
   try {
+   paper.classList.remove('aar-compact');
+   const compact = paper.clientWidth < 302;
+   paper.classList.toggle('aar-compact', compact);
    widget = window.hcaptcha.render(captcha, {
     'challenge-container': challenge,
-    sitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2', theme: 'light', size: captcha.clientWidth < 306 ? 'compact' : 'normal',
+    sitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2', theme: 'light', size: compact ? 'compact' : 'normal',
     callback: () => { dialog.classList.remove('aar-challenging'); if(dialog.open && !sending && !sent) { send.disabled = false; report('Ready to send.'); } },
     'open-callback': () => { if(dialog.open && !sent) { dialog.scrollTop = 0; dialog.classList.add('aar-challenging'); } },
     'close-callback': () => dialog.classList.remove('aar-challenging'),
